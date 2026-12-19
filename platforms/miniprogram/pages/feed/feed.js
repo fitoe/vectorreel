@@ -1,3 +1,4 @@
+const { VectorFilmPlayer } = require("../../engine/vectorfilm-player.js");
 const app = getApp();
 
 const DEFAULT_REELS = [
@@ -63,7 +64,9 @@ Page({
   },
 
   onTapCanvas() {
-    this._paused = !this._paused;
+    if (this._player) {
+      this._player.toggle();
+    }
     wx.vibrateShort({ type: "light" });
   },
 
@@ -88,9 +91,9 @@ Page({
   },
 
   stopLoop() {
-    if (this._canvas && this._raf) {
-      this._canvas.cancelAnimationFrame(this._raf);
-      this._raf = null;
+    if (this._player) {
+      this._player.destroy();
+      this._player = null;
     }
   },
 
@@ -105,10 +108,13 @@ Page({
       const dpr = wx.getWindowInfo().pixelRatio || 2;
       canvas.width = res[0].width * dpr;
       canvas.height = res[0].height * dpr;
-      const ctx = canvas.getContext("2d");
-      this._canvas = canvas;
       this.fetchScene(reel).then((scene) => {
-        this.startVectorLoop(canvas, ctx, scene);
+        if (!scene) return;
+        const player = new VectorFilmPlayer(canvas);
+        player.setMuted(true);
+        player.load(scene, 0);
+        player.play();
+        this._player = player;
       });
     });
   },
@@ -130,34 +136,5 @@ Page({
         fail: () => resolve(null)
       });
     });
-  },
-
-  startVectorLoop(canvas, ctx, scene) {
-    const startMs = Date.now();
-    const dur = (scene && scene.duration) || 8.0;
-    const bg = (scene && scene.canvas && scene.canvas.background) || [10, 12, 26, 255];
-    const render = () => {
-      if (!this._paused) {
-        const t = ((Date.now() - startMs) / 1000) % dur;
-        const w = canvas.width, h = canvas.height;
-        ctx.fillStyle = `rgb(${bg[0]},${bg[1]},${bg[2]})`;
-        ctx.fillRect(0, 0, w, h);
-        // Lightweight Canvas 2D fallback preview; drop in @vectorfilm/miniprogram for full scene graph
-        const cx = w / 2, cy = h / 2, r = Math.min(w, h) * 0.28;
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate((t / dur) * Math.PI * 2);
-        ctx.strokeStyle = "#25F4EE";
-        ctx.lineWidth = 6;
-        ctx.beginPath();
-        ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.strokeStyle = "#FE2C55";
-        ctx.strokeRect(-r * 0.65, -r * 0.65, r * 1.3, r * 1.3);
-        ctx.restore();
-      }
-      this._raf = canvas.requestAnimationFrame(render);
-    };
-    this._raf = canvas.requestAnimationFrame(render);
   }
 });
