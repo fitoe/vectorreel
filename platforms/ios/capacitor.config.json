@@ -1,0 +1,11 @@
+{
+  "appId": "io.vectorfilm.vectorreel",
+  "appName": "VectorReel",
+  "webDir": "../..",
+  "bundledWebRuntime": false,
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#000000",
+    "preferredContentMode": "mobile"
+  }
+}

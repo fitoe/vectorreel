@@ -1,0 +1,426 @@
+{
+  "schema": "vectorfilm.scene/v0",
+  "project": "snow-white-25d-showcase",
+  "duration": 6.0,
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "background": [14, 18, 46, 255]
+  },
+  "assets": [],
+  "symbols": [
+    {
+      "id": "pine_tree",
+      "parts": [
+        {
+          "id": "trunk",
+          "offset": [0, 0],
+          "shape": {
+            "d": "M -14,0 L 14,0 L 9,-85 L -9,-85 Z",
+            "fill": { "kind": "solid", "color": [68, 44, 34, 255] }
+          }
+        },
+        {
+          "id": "canopy",
+          "offset": [0, -65],
+          "shape": {
+            "d": "M -84,0 C -48,-46 -26,-92 0,-164 C 26,-92 48,-46 84,0 C 40,14 -40,14 -84,0 Z",
+            "fill": {
+              "kind": "linear_gradient",
+              "start": [0, -165],
+              "end": [0, 14],
+              "color_start": [48, 128, 92, 255],
+              "color_end": [18, 56, 52, 255]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "multiplane_25d",
+      "start": 0.0,
+      "duration": 6.0,
+      "camera": {
+        "position": {
+          "keyframes": [
+            [0.0, [-95.0, -8.0], "ease_in_out"],
+            [3.0, [0.0, -4.0], "ease_in_out"],
+            [6.0, [95.0, -8.0], "ease_in_out"]
+          ]
+        },
+        "zoom": 1.0,
+        "z": {
+          "keyframes": [
+            [0.0, 140.0, "ease_in_out"],
+            [3.0, -40.0, "ease_in_out"],
+            [6.0, 80.0, "ease_in_out"]
+          ]
+        },
+        "perspective": 920.0,
+        "yaw": {
+          "keyframes": [
+            [0.0, -8.0, "ease_in_out"],
+            [3.0, 0.0, "ease_in_out"],
+            [6.0, 8.0, "ease_in_out"]
+          ]
+        },
+        "pitch": {
+          "keyframes": [
+            [0.0, 2.0, "ease_in_out"],
+            [3.0, -2.0, "ease_in_out"],
+            [6.0, 2.0, "ease_in_out"]
+          ]
+        }
+      },
+      "post_process": {
+        "bloom_intensity": 0.36,
+        "bloom_threshold": 0.72,
+        "vignette": 0.25,
+        "warmth": 0.1
+      },
+      "layers": [
+        {
+          "id": "sky_plane",
+          "asset": "",
+          "vector_shape": {
+            "d": "M -800,-500 L 2080,-500 L 2080,1000 L -800,1000 Z",
+            "fill": {
+              "kind": "linear_gradient",
+              "start": [640, -220],
+              "end": [640, 620],
+              "stops": [
+                { "offset": 0.0, "color": [12, 16, 48, 255] },
+                { "offset": 0.42, "color": [54, 40, 114, 255] },
+                { "offset": 0.78, "color": [58, 112, 142, 255] },
+                { "offset": 1.0, "color": [238, 152, 126, 255] }
+              ]
+            }
+          },
+          "transform": { "position": [0, 0], "z": -520.0 },
+          "visibility": { "from": 0.0, "to": 6.0 }
+        },
+        {
+          "id": "moon_far",
+          "asset": "",
+          "vector_shape": {
+            "d": "M -62,0 C -62,-34 -34,-62 0,-62 C 34,-62 62,-34 62,0 C 62,34 34,62 0,62 C -34,62 -62,34 -62,0 Z",
+            "fill": { "kind": "solid", "color": [255, 250, 224, 255] }
+          },
+          "filters": [
+            { "kind": "glow", "blur": 28.0, "color": [255, 234, 162, 175], "strength": 1.25 }
+          ],
+          "transform": { "position": [640, 120], "z": -460.0 },
+          "visibility": { "from": 0.0, "to": 6.0 }
+        },
+        {
+          "id": "mountains_plane",
+          "asset": "",
+          "vector_shape": {
+            "d": "M -700,560 C -350,240 0,340 320,210 C 620,90 920,290 1280,190 C 1540,120 1760,260 2000,340 L 2000,900 L -700,900 Z",
+            "fill": {
+              "kind": "linear_gradient",
+              "start": [640, 140],
+              "end": [640, 620],
+              "color_start": [66, 68, 124, 255],
+              "color_end": [34, 42, 82, 255]
+            }
+          },
+          "transform": { "position": [0, 0], "z": -340.0 },
+          "visibility": { "from": 0.0, "to": 6.0 }
+        },
+        {
+          "id": "forest_tree_l1",
+          "asset": "",
+          "symbol_instance": { "symbol": "pine_tree" },
+          "transform": { "position": [160, 560], "scale": [1.15, 1.15], "z": -200.0 },
+          "visibility": { "from": 0.0, "to": 6.0 }
+        },
+        {
+          "id": "forest_tree_l2",
+          "asset": "",
+          "symbol_instance": { "symbol": "pine_tree" },
+          "transform": { "position": [380, 550], "scale": [0.95, 0.95], "z": -220.0 },
+          "visibility": { "from": 0.0, "to": 6.0 }
+        },
+        {
+          "id": "forest_tree_r1",
+          "asset": "",
+          "symbol_instance": { "symbol": "pine_tree" },
+          "transform": { "position": [920, 555], "scale": [1.0, 1.0], "z": -210.0 },
+          "visibility": { "from": 0.0, "to": 6.0 }
+        },
+        {
+          "id": "forest_tree_r2",
+          "asset": "",
+          "symbol_instance": { "symbol": "pine_tree" },
+          "transform": { "position": [1140, 565], "scale": [1.2, 1.2], "z": -180.0 },
+          "visibility": { "from": 0.0, "to": 6.0 }
+        },
+        {
+          "id": "meadow_floor",
+          "asset": "",
+          "vector_shape": {
+            "d": "M -600,520 C 120,460 540,515 960,475 C 1260,450 1560,490 1900,520 L 1900,900 L -600,900 Z",
+            "fill": {
+              "kind": "linear_gradient",
+              "start": [640, 460],
+              "end": [640, 760],
+              "stops": [
+                { "offset": 0.0, "color": [72, 154, 92, 255] },
+                { "offset": 0.55, "color": [38, 102, 68, 255] },
+                { "offset": 1.0, "color": [18, 52, 42, 255] }
+              ]
+            }
+          },
+          "transform": { "position": [0, 0], "z": -60.0 },
+          "visibility": { "from": 0.0, "to": 6.0 }
+        },
+        {
+          "id": "card_3d_flip",
+          "asset": "",
+          "vector_shape": {
+            "d": "M -76,-106 L 76,-106 L 76,106 L -76,106 Z M -58,-86 L 58,-86 L 58,86 L -58,86 Z",
+            "fill": {
+              "kind": "linear_gradient",
+              "start": [-76, -106],
+              "end": [76, 106],
+              "stops": [
+                { "offset": 0.0, "color": [255, 232, 134, 255] },
+                { "offset": 0.5, "color": [216, 154, 42, 255] },
+                { "offset": 1.0, "color": [136, 78, 22, 255] }
+              ]
+            }
+          },
+          "filters": [
+            { "kind": "glow", "blur": 12.0, "color": [255, 226, 128, 150], "strength": 1.0 }
+          ],
+          "transform": {
+            "position": [335, 345],
+            "z": 10.0,
+            "rotation_x": 14.0,
+            "rotation_y": {
+              "keyframes": [
+                [0.0, -48.0, "ease_in_out"],
+                [3.0, 52.0, "ease_in_out"],
+                [6.0, -48.0, "ease_in_out"]
+              ]
+            }
+          },
+          "visibility": { "from": 0.0, "to": 6.0 }
+        },
+        {
+          "id": "mirror_3d_mask",
+          "is_mask": true,
+          "asset": "",
+          "vector_shape": {
+            "d": "M -84,0 C -84,-108 84,-108 84,0 C 84,108 -84,108 -84,0 Z"
+          },
+          "transform": {
+            "position": [925, 340],
+            "z": 20.0,
+            "rotation_y": {
+              "keyframes": [
+                [0.0, 38.0, "ease_in_out"],
+                [3.0, -38.0, "ease_in_out"],
+                [6.0, 38.0, "ease_in_out"]
+              ]
+            }
+          },
+          "visibility": { "from": 0.0, "to": 6.0 }
+        },
+        {
+          "id": "mirror_3d_bg",
+          "masked_by": "mirror_3d_mask",
+          "asset": "",
+          "vector_shape": {
+            "d": "M -100,-120 L 100,-120 L 100,120 L -100,120 Z",
+            "fill": {
+              "kind": "linear_gradient",
+              "start": [0, -110],
+              "end": [0, 110],
+              "stops": [
+                { "offset": 0.0, "color": [26, 18, 84, 255] },
+                { "offset": 0.5, "color": [92, 52, 174, 255] },
+                { "offset": 1.0, "color": [34, 152, 192, 255] }
+              ]
+            }
+          },
+          "transform": {
+            "position": [925, 340],
+            "z": 20.0,
+            "rotation_y": {
+              "keyframes": [
+                [0.0, 38.0, "ease_in_out"],
+                [3.0, -38.0, "ease_in_out"],
+                [6.0, 38.0, "ease_in_out"]
+              ]
+            }
+          },
+          "visibility": { "from": 0.0, "to": 6.0 }
+        },
+        {
+          "id": "mirror_3d_star",
+          "masked_by": "mirror_3d_mask",
+          "asset": "",
+          "vector_shape": {
+            "d": "M -42,0 C -12,-9 -9,-12 0,-42 C 9,-12 12,-9 42,0 C 12,9 9,12 0,42 C -9,12 -12,9 -42,0 Z",
+            "fill": { "kind": "solid", "color": [255, 246, 162, 240] }
+          },
+          "transform": {
+            "position": [925, 340],
+            "z": 20.0,
+            "rotation": {
+              "keyframes": [
+                [0.0, 0.0],
+                [6.0, 180.0]
+              ]
+            },
+            "rotation_y": {
+              "keyframes": [
+                [0.0, 38.0, "ease_in_out"],
+                [3.0, -38.0, "ease_in_out"],
+                [6.0, 38.0, "ease_in_out"]
+              ]
+            }
+          },
+          "visibility": { "from": 0.0, "to": 6.0 }
+        },
+        {
+          "id": "mirror_3d_frame",
+          "asset": "",
+          "vector_shape": {
+            "d": "M -104,0 C -104,-132 104,-132 104,0 C 104,132 -104,132 -104,0 Z M -82,0 C -82,-104 82,-104 82,0 C 82,104 -82,104 -82,0 Z",
+            "fill": {
+              "kind": "linear_gradient",
+              "start": [-90, -110],
+              "end": [90, 110],
+              "stops": [
+                { "offset": 0.0, "color": [255, 238, 148, 255] },
+                { "offset": 0.5, "color": [216, 162, 48, 255] },
+                { "offset": 1.0, "color": [126, 80, 20, 255] }
+              ]
+            }
+          },
+          "filters": [
+            { "kind": "glow", "blur": 14.0, "color": [255, 224, 112, 165], "strength": 1.1 }
+          ],
+          "transform": {
+            "position": [925, 340],
+            "z": 20.0,
+            "rotation_y": {
+              "keyframes": [
+                [0.0, 38.0, "ease_in_out"],
+                [3.0, -38.0, "ease_in_out"],
+                [6.0, 38.0, "ease_in_out"]
+              ]
+            }
+          },
+          "visibility": { "from": 0.0, "to": 6.0 }
+        },
+        {
+          "id": "sw_hero",
+          "asset": "",
+          "vector_shape": {
+            "d": "M -30,-132 C -58,-80 -86,-28 -96,10 C -30,26 30,26 96,10 C 86,-28 58,-80 30,-132 Z",
+            "fill": {
+              "kind": "linear_gradient",
+              "start": [0, -132],
+              "end": [0, 22],
+              "stops": [
+                { "offset": 0.0, "color": [255, 238, 128, 255] },
+                { "offset": 0.5, "color": [250, 202, 68, 255] },
+                { "offset": 1.0, "color": [206, 138, 28, 255] }
+              ]
+            },
+            "deforms": [
+              { "kind": "wind_flow", "strength": 16.0, "speed": 2.0, "anchor_y": -132.0, "span": 150.0 }
+            ]
+          },
+          "filters": [
+            { "kind": "drop_shadow", "offset": [10, 12], "blur": 9.0, "color": [10, 22, 16, 120] }
+          ],
+          "transform": { "position": [640, 625], "z": 0.0 },
+          "visibility": { "from": 0.0, "to": 6.0 }
+        },
+        {
+          "id": "sw_bodice",
+          "parent": "sw_hero",
+          "asset": "",
+          "vector_shape": {
+            "d": "M -26,-132 C -28,-162 -24,-186 -16,-196 L 16,-196 C 24,-186 28,-162 26,-132 C 8,-124 -8,-124 -26,-132 Z",
+            "fill": {
+              "kind": "linear_gradient",
+              "start": [0, -196],
+              "end": [0, -126],
+              "color_start": [46, 82, 184, 255],
+              "color_end": [22, 42, 112, 255]
+            }
+          },
+          "transform": { "position": [0, 0], "z": 1.0 },
+          "visibility": { "from": 0.0, "to": 6.0 }
+        },
+        {
+          "id": "sw_hair",
+          "parent": "sw_hero",
+          "asset": "",
+          "vector_shape": {
+            "d": "M -34,-214 C -40,-244 -24,-266 0,-266 C 24,-266 40,-244 34,-214 C 38,-196 22,-188 0,-192 C -22,-188 -38,-196 -34,-214 Z",
+            "fill": { "kind": "solid", "color": [26, 24, 34, 255] }
+          },
+          "transform": { "position": [0, 0], "z": 2.0 },
+          "visibility": { "from": 0.0, "to": 6.0 }
+        },
+        {
+          "id": "sw_face",
+          "parent": "sw_hero",
+          "asset": "",
+          "vector_shape": {
+            "d": "M -24,-226 C -24,-252 24,-252 24,-226 C 24,-196 -24,-196 -24,-226 Z",
+            "fill": { "kind": "solid", "color": [255, 226, 206, 255] }
+          },
+          "transform": { "position": [0, 0], "z": 3.0 },
+          "visibility": { "from": 0.0, "to": 6.0 }
+        },
+        {
+          "id": "sw_bow",
+          "parent": "sw_hero",
+          "asset": "",
+          "vector_shape": {
+            "d": "M 0,-260 C -14,-274 -26,-266 -18,-254 C -10,-252 -4,-256 0,-258 C 4,-256 10,-252 18,-254 C 26,-266 14,-274 0,-260 Z",
+            "fill": { "kind": "solid", "color": [228, 38, 56, 255] }
+          },
+          "transform": { "position": [0, 0], "z": 4.0 },
+          "visibility": { "from": 0.0, "to": 6.0 }
+        },
+        {
+          "id": "fg_leaf_left",
+          "asset": "",
+          "vector_shape": {
+            "d": "M -140,740 C -50,540 90,560 150,740 Z",
+            "fill": { "kind": "solid", "color": [12, 38, 30, 235] }
+          },
+          "filters": [
+            { "kind": "blur", "radius": 12.0 }
+          ],
+          "transform": { "position": [0, 0], "z": 165.0 },
+          "visibility": { "from": 0.0, "to": 6.0 }
+        },
+        {
+          "id": "fg_leaf_right",
+          "asset": "",
+          "vector_shape": {
+            "d": "M 1130,740 C 1190,550 1320,540 1420,740 Z",
+            "fill": { "kind": "solid", "color": [12, 38, 30, 235] }
+          },
+          "filters": [
+            { "kind": "blur", "radius": 12.0 }
+          ],
+          "transform": { "position": [0, 0], "z": 165.0 },
+          "visibility": { "from": 0.0, "to": 6.0 }
+        }
+      ]
+    }
+  ]
+}

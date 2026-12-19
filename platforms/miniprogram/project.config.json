@@ -1,0 +1,13 @@
+{
+  "miniprogramRoot": "./",
+  "projectname": "VectorReel",
+  "description": "VectorReel 矢音 — 微信小程序纯矢量 60fps 短视频端",
+  "appid": "touristappid",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true
+  },
+  "compileType": "miniprogram"
+}

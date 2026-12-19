@@ -1,0 +1,35 @@
+<view class="stage">
+  <view class="topbar">
+    <text class="tab {{tab === 'following' ? 'active' : ''}}" bindtap="switchTab" data-tab="following">关注</text>
+    <text class="tab {{tab === 'recommend' ? 'active' : ''}}" bindtap="switchTab" data-tab="recommend">推荐</text>
+    <text class="tab {{tab === 'featured' ? 'active' : ''}}" bindtap="switchTab" data-tab="featured">精选</text>
+  </view>
+
+  <swiper class="feed-swiper" vertical="true" duration="260" current="{{currentIdx}}" bindchange="onSlideChange">
+    <swiper-item wx:for="{{reels}}" wx:key="id" class="slide">
+      <canvas type="2d" id="vf-canvas-{{index}}" class="vf-canvas" bindtap="onTapCanvas" data-index="{{index}}"></canvas>
+
+      <view class="rail">
+        <view class="ava">{{item.avatar}}</view>
+        <view class="rail-item" bindtap="onLike" data-index="{{index}}">
+          <text class="ico {{item.liked ? 'liked' : ''}}">♥</text>
+          <text class="cnt">{{item.likesDisplay}}</text>
+        </view>
+        <view class="rail-item" bindtap="onFav" data-index="{{index}}">
+          <text class="ico {{item.favorited ? 'fav' : ''}}">★</text>
+          <text class="cnt">{{item.favDisplay}}</text>
+        </view>
+        <button class="rail-item share-btn" open-type="share">
+          <text class="ico">↗</text>
+          <text class="cnt">分享</text>
+        </button>
+      </view>
+
+      <view class="meta">
+        <view class="author">@{{item.author}} <text class="badge">⚡ {{item.sizeLabel}} · 60fps</text></view>
+        <view class="caption">{{item.caption}}</view>
+        <view class="bgm">🎵 {{item.bgm}}</view>
+      </view>
+    </swiper-item>
+  </swiper>
+</view>

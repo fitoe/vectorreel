@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="VectorReel 矢音 — 基于 VectorFilm 引擎的纯矢量短视频流平台，10KB 级 60fps 零缓冲秒开、画内实时互动。" />
+  <title>VectorReel · 矢音 — 纯矢量 60fps 短视频平台</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000'/%3E%3Cpath d='M22 18l24 14-24 14V18z' fill='%2325F4EE' transform='translate(-2,-2)'/%3E%3Cpath d='M22 18l24 14-24 14V18z' fill='%23FE2C55' transform='translate(2,2)'/%3E%3Cpath d='M22 18l24 14-24 14V18z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Desktop Left Navigation Rail -->
+    <aside class="desktop-sidebar" aria-label="主导航">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="32" height="32">
+            <rect width="40" height="40" rx="11" fill="#12141e"/>
+            <path d="M14 11l16 9-16 9V11z" fill="#25F4EE" transform="translate(-1.6,-1.4)"/>
+            <path d="M14 11l16 9-16 9V11z" fill="#FE2C55" transform="translate(1.6,1.4)"/>
+            <path d="M14 11l16 9-16 9V11z" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">VectorReel</div>
+          <div class="brand-sub">矢音 · VectorFilm</div>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <button class="side-nav-btn active" data-tab="recommend">
+          <span class="nav-ico">🔥</span><span>推荐</span>
+        </button>
+        <button class="side-nav-btn" data-tab="following">
+          <span class="nav-ico">👥</span><span>关注</span>
+        </button>
+        <button class="side-nav-btn" data-tab="interactive">
+          <span class="nav-ico">🎮</span><span>互动</span>
+        </button>
+        <button class="side-nav-btn" data-tab="featured">
+          <span class="nav-ico">✨</span><span>精选</span>
+        </button>
+        <button class="side-nav-btn" data-tab="favorites">
+          <span class="nav-ico">⭐</span><span>收藏</span>
+        </button>
+      </nav>
+
+      <button id="desktopUploadBtn" class="side-upload-btn">
+        <span>＋</span> 投稿矢量作品
+      </button>
+
+      <div class="side-engine-card">
+        <div class="engine-card-title">⚡ VectorFilm 引擎直出</div>
+        <p class="engine-card-desc">
+          不是 MP4 视频流！每条作品都是 <strong>5~70 KB</strong> 纯矢量场景，60fps 实时渲染、4K 无限清晰、零缓冲秒开。
+        </p>
+        <div class="engine-card-stats">
+          <div><strong id="statWorksCount">10</strong><span>作品</span></div>
+          <div><strong id="statAvgSize">22 KB</strong><span>均体积</span></div>
+          <div><strong>60fps</strong><span>矢量直出</span></div>
+        </div>
+        <a class="engine-card-link" href="https://fitoe.github.io/vectorfilm/" target="_blank" rel="noopener">
+          了解 VectorFilm 引擎 →
+        </a>
+      </div>
+    </aside>
+
+    <!-- Center Douyin Vertical Reel Stage -->
+    <main class="stage-wrap">
+      <div id="reelStage" class="reel-stage">
+        <!-- Top Overlay Bar (Douyin Tabs + Search + Upload) -->
+        <header class="stage-topbar" id="stageTopbar">
+          <button id="mobileUploadBtn" class="icon-pill" title="投稿矢量作品" aria-label="投稿作品">＋</button>
+          <div class="top-tabs" role="tablist">
+            <button class="top-tab" data-tab="following">关注</button>
+            <button class="top-tab" data-tab="interactive">互动</button>
+            <button class="top-tab active" data-tab="recommend">推荐</button>
+            <button class="top-tab" data-tab="featured">精选</button>
+          </div>
+          <button id="searchToggleBtn" class="icon-pill" title="搜索作品或标签" aria-label="搜索">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          </button>
+        </header>
+
+        <!-- Expandable Search Bar -->
+        <div id="searchBar" class="search-bar hidden">
+          <input id="searchInput" type="search" placeholder="搜索作品标题、作者或 #标签..." autocomplete="off" />
+          <button id="searchClearBtn" class="search-clear">取消</button>
+        </div>
+
+        <!-- Vertical Snap Scroller -->
+        <div id="feedScroller" class="feed-scroller" tabindex="0" aria-label="矢量短视频流"></div>
+
+        <!-- Floating Clear-Screen Restore Pill -->
+        <button id="exitClearBtn" class="exit-clear-btn hidden">退出清屏</button>
+
+        <!-- Bottom Mobile Nav (visible on narrow screens) -->
+        <nav class="mobile-bottom-nav" id="mobileBottomNav">
+          <button class="mob-nav-btn active" data-tab="recommend">首页</button>
+          <button class="mob-nav-btn" data-tab="interactive">互动</button>
+          <button class="mob-plus-btn" id="mobileBottomUploadBtn" aria-label="投稿">+</button>
+          <button class="mob-nav-btn" data-tab="following">关注</button>
+          <button class="mob-nav-btn" data-tab="favorites">我</button>
+        </nav>
+
+        <!-- Slide-up Comment Drawer -->
+        <div id="commentBackdrop" class="drawer-backdrop hidden"></div>
+        <section id="commentDrawer" class="bottom-drawer hidden" aria-label="评论区">
+          <div class="drawer-header">
+            <span id="commentCountTitle">0 条评论</span>
+            <button id="closeCommentBtn" class="drawer-close" aria-label="关闭评论">✕</button>
+          </div>
+          <div id="commentList" class="comment-list"></div>
+          <form id="commentForm" class="comment-form">
+            <input id="commentInput" type="text" maxlength="200" placeholder="善语结善缘，恶言伤人心..." autocomplete="off" />
+            <button type="submit" class="comment-send">发送</button>
+          </form>
+        </section>
+
+        <!-- Slide-up Share / Export Sheet -->
+        <div id="shareBackdrop" class="drawer-backdrop hidden"></div>
+        <section id="shareDrawer" class="bottom-drawer share-drawer hidden" aria-label="分享与导出">
+          <div class="drawer-header">
+            <span>分享与引擎导出</span>
+            <button id="closeShareBtn" class="drawer-close" aria-label="关闭">✕</button>
+          </div>
+          <div class="share-grid">
+            <button id="shareCopyLinkBtn" class="share-item">
+              <div class="share-ico">🔗</div>
+              <span>复制直链</span>
+            </button>
+            <button id="shareExportMp4Btn" class="share-item">
+              <div class="share-ico">🎬</div>
+              <span>导出视频</span>
+            </button>
+            <button id="shareDownloadJsonBtn" class="share-item">
+              <div class="share-ico">📦</div>
+              <span>下载矢量源</span>
+            </button>
+            <button id="shareClearScreenBtn" class="share-item">
+              <div class="share-ico">👁️</div>
+              <span>清屏欣赏</span>
+            </button>
+          </div>
+          <div id="shareExportStatus" class="share-status hidden"></div>
+        </section>
+      </div>
+
+      <!-- Desktop Right Quick Controls -->
+      <div class="desktop-controls" aria-label="快捷切换">
+        <button id="prevReelBtn" class="ctrl-circle" title="上一个 (↑)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 15l-6-6-6 6"/></svg>
+        </button>
+        <button id="nextReelBtn" class="ctrl-circle" title="下一个 (↓)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="ctrl-divider"></div>
+        <button id="globalMuteBtn" class="ctrl-circle" title="静音/取消静音 (M)">🔊</button>
+        <button id="globalClearBtn" class="ctrl-circle" title="清屏模式 (C)">👁️</button>
+        <div class="kbd-hints">
+          <span>↑↓ 切换</span>
+          <span>Space 暂停</span>
+          <span>双击 点赞</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Upload / Publish Modal -->
+  <div id="uploadModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="uploadModalTitle">投稿 VectorFilm 矢量作品</h2>
+        <button id="closeUploadBtn" class="drawer-close" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <label id="dropZone" class="drop-zone">
+          <input id="fileInput" type="file" accept=".json,.vf,.swf" hidden />
+          <div class="drop-ico">⚡</div>
+          <div class="drop-title">拖入或点击选择 <code>.json</code> / <code>.vf</code> / <code>.swf</code> 作品</div>
+          <div id="filePickedInfo" class="drop-sub">纯矢量直出 · 立即发布到推荐流播放</div>
+        </label>
+        <div class="form-row">
+          <label for="pubTitle">作品标题</label>
+          <input id="pubTitle" type="text" placeholder="例如：霓虹星环 60fps 纯矢量" maxlength="60" />
+        </div>
+        <div class="form-row two-col">
+          <div>
+            <label for="pubAuthor">创作者昵称</label>
+            <input id="pubAuthor" type="text" placeholder="@你的名字" maxlength="24" />
+          </div>
+          <div>
+            <label for="pubCategory">频道分类</label>
+            <select id="pubCategory">
+              <option value="recommend">推荐</option>
+              <option value="interactive">互动</option>
+              <option value="featured">精选</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="pubTags">话题标签（空格分隔）</label>
+          <input id="pubTags" type="text" placeholder="#矢量动画 #VectorFilm #60fps" />
+        </div>
+        <div id="uploadError" class="upload-error hidden"></div>
+      </div>
+      <div class="modal-foot">
+        <button id="cancelUploadBtn" class="btn-ghost">取消</button>
+        <button id="confirmPublishBtn" class="btn-primary" disabled>立即发布上墙</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="./engine/vectorfilm-player.js"></script>
+  <script src="./core/feed-store.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

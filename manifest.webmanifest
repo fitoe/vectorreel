@@ -1,0 +1,17 @@
+{
+  "name": "VectorReel · 矢音",
+  "short_name": "VectorReel",
+  "description": "基于 VectorFilm 引擎的纯矢量 60fps 短视频平台",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23000'/%3E%3Cpath d='M66 52l72 44-72 44V52z' fill='%2325F4EE' transform='translate(-6,-5)'/%3E%3Cpath d='M66 52l72 44-72 44V52z' fill='%23FE2C55' transform='translate(6,5)'/%3E%3Cpath d='M66 52l72 44-72 44V52z' fill='%23fff'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
