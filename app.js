@@ -51,9 +51,9 @@
   const shareDrawer = document.getElementById("shareDrawer");
   const closeShareBtn = document.getElementById("closeShareBtn");
   const shareCopyLinkBtn = document.getElementById("shareCopyLinkBtn");
+  const shareExportLivePngBtn = document.getElementById("shareExportLivePngBtn");
   const shareExportMp4Btn = document.getElementById("shareExportMp4Btn");
   const shareDownloadJsonBtn = document.getElementById("shareDownloadJsonBtn");
-  const shareClearScreenBtn = document.getElementById("shareClearScreenBtn");
   const shareExportStatus = document.getElementById("shareExportStatus");
 
   const uploadModal = document.getElementById("uploadModal");
@@ -547,9 +547,26 @@
     closeShare();
   };
 
-  shareClearScreenBtn.onclick = () => {
-    closeShare();
-    setClearScreen(true);
+  shareExportLivePngBtn.onclick = async () => {
+    if (!activeShareSlide || !activeShareReel) return;
+    const entry = players.get(activeShareSlide);
+    if (!entry?.player || !entry.canvas || typeof window.VectorFilmPlayer.packLivePng !== "function") {
+      showToast("当前浏览器不支持活图打包");
+      return;
+    }
+    shareExportStatus.classList.remove("hidden");
+    shareExportStatus.textContent = "正在生成图包一体活图（.vf.png）...";
+    try {
+      const liveBlob = await window.VectorFilmPlayer.packLivePng(entry.canvas, entry.player.project, { fps: 24 });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(liveBlob);
+      a.download = `${activeShareReel.id}.vf.png`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      shareExportStatus.textContent = `活图已导出（${formatBytes(liveBlob.size)}）！发出去是图，拖回矢音秒变 60fps 动画！`;
+    } catch (err) {
+      shareExportStatus.textContent = "活图导出失败：" + err.message;
+    }
   };
 
   shareDownloadJsonBtn.onclick = async () => {
@@ -614,28 +631,38 @@
     uploadError.classList.add("hidden");
     const name = file.name.toLowerCase();
     try {
+      let project = null;
+      let coverInfo = null;
       if (name.endsWith(".json")) {
         const text = await file.text();
-        const project = JSON.parse(text);
-        if (!project.shots || !Array.isArray(project.shots)) {
-          throw new Error("无效的 VectorFilm 场景 JSON（缺少 shots 字段）");
+        project = JSON.parse(text);
+      } else if (name.endsWith(".vf") || name.endsWith(".png") || name.endsWith(".webp")) {
+        const buf = await file.arrayBuffer();
+        coverInfo = window.VectorFilmPlayer.extractCover(buf);
+        const decoded = await window.VectorFilmPlayer.decodeVf(buf);
+        if (!decoded || !decoded.shots) {
+          throw new Error("该图片或文件未内嵌有效的 VectorFilm (VF02) 矢量数据");
         }
-        const w = project.canvas?.width || 1280;
-        const h = project.canvas?.height || 720;
-        pendingUpload = {
-          project,
-          sizeBytes: file.size,
-          orientation: h > w ? "vertical" : "landscape",
-          fileName: file.name
-        };
-        filePickedInfo.textContent = `已就绪：${file.name}（${formatBytes(file.size)} · ${w}×${h}）`;
-        if (!pubTitle.value.trim()) pubTitle.value = project.project || file.name.replace(/\.json$/i, "");
-        confirmPublishBtn.disabled = false;
-      } else if (name.endsWith(".vf") || name.endsWith(".swf")) {
-        throw new Error(`浏览器端直投优先支持 .json 场景；.vf / .swf 请用 vectorfilm-cli import 转换后导入，或接入 Cloudflare Worker 自动转码接口。`);
+        project = decoded;
       } else {
-        throw new Error("请上传 .json / .vf / .swf 格式的 VectorFilm 作品");
+        throw new Error("请上传 .json / .vf / .vf.png / .vf.webp 格式的 VectorFilm 作品");
       }
+      if (!project.shots || !Array.isArray(project.shots)) {
+        throw new Error("无效的 VectorFilm 场景（缺少 shots 字段）");
+      }
+      const w = project.canvas?.width || 1280;
+      const h = project.canvas?.height || 720;
+      pendingUpload = {
+        project,
+        coverUrl: coverInfo?.blobUrl || "",
+        sizeBytes: file.size,
+        orientation: h > w ? "vertical" : "landscape",
+        fileName: file.name
+      };
+      const coverTag = coverInfo ? " · 含内置封面" : "";
+      filePickedInfo.textContent = `已就绪：${file.name}（${formatBytes(file.size)} · ${w}×${h}${coverTag}）`;
+      if (!pubTitle.value.trim()) pubTitle.value = project.project || file.name.replace(/\.(vf\.png|vf\.webp|vf|json)$/i, "");
+      confirmPublishBtn.disabled = false;
     } catch (err) {
       pendingUpload = null;
       confirmPublishBtn.disabled = true;

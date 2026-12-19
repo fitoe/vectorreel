@@ -131,17 +131,17 @@
               <div class="share-ico">🔗</div>
               <span>复制直链</span>
             </button>
+            <button id="shareExportLivePngBtn" class="share-item">
+              <div class="share-ico">🖼️</div>
+              <span>导出活图</span>
+            </button>
             <button id="shareExportMp4Btn" class="share-item">
               <div class="share-ico">🎬</div>
               <span>导出视频</span>
             </button>
             <button id="shareDownloadJsonBtn" class="share-item">
               <div class="share-ico">📦</div>
-              <span>下载矢量源</span>
-            </button>
-            <button id="shareClearScreenBtn" class="share-item">
-              <div class="share-ico">👁️</div>
-              <span>清屏欣赏</span>
+              <span>矢量源码</span>
             </button>
           </div>
           <div id="shareExportStatus" class="share-status hidden"></div>
@@ -177,10 +177,10 @@
       </div>
       <div class="modal-body">
         <label id="dropZone" class="drop-zone">
-          <input id="fileInput" type="file" accept=".json,.vf,.swf" hidden />
+          <input id="fileInput" type="file" accept=".json,.vf,.png,.webp" hidden />
           <div class="drop-ico">⚡</div>
-          <div class="drop-title">拖入或点击选择 <code>.json</code> / <code>.vf</code> / <code>.swf</code> 作品</div>
-          <div id="filePickedInfo" class="drop-sub">纯矢量直出 · 立即发布到推荐流播放</div>
+          <div class="drop-title">拖入或点击选择 <code>.json</code> / <code>.vf</code> / <code>.vf.png</code> 活图</div>
+          <div id="filePickedInfo" class="drop-sub">支持内置封面与活图直投 · 立即 60fps 播放</div>
         </label>
         <div class="form-row">
           <label for="pubTitle">作品标题</label>
