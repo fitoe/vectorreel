@@ -550,20 +550,20 @@
   shareExportLivePngBtn.onclick = async () => {
     if (!activeShareSlide || !activeShareReel) return;
     const entry = players.get(activeShareSlide);
-    if (!entry?.player || !entry.canvas || typeof window.VectorFilmPlayer.packLivePng !== "function") {
+    if (!entry?.player || !entry.canvas || typeof window.VectorFilmPlayer.packLiveWebp !== "function") {
       showToast("当前浏览器不支持活图打包");
       return;
     }
     shareExportStatus.classList.remove("hidden");
-    shareExportStatus.textContent = "正在生成图包一体活图（.vf.png）...";
+    shareExportStatus.textContent = "正在生成极轻活图（.vf.webp）...";
     try {
-      const liveBlob = await window.VectorFilmPlayer.packLivePng(entry.canvas, entry.player.project, { fps: 24 });
+      const { blob, ext } = await window.VectorFilmPlayer.packLiveWebp(entry.canvas, entry.player.project, { fps: 24, maxDim: 720, quality: 0.76 });
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(liveBlob);
-      a.download = `${activeShareReel.id}.vf.png`;
+      a.href = URL.createObjectURL(blob);
+      a.download = `${activeShareReel.id}.${ext}`;
       a.click();
       URL.revokeObjectURL(a.href);
-      shareExportStatus.textContent = `活图已导出（${formatBytes(liveBlob.size)}）！发出去是图，拖回矢音秒变 60fps 动画！`;
+      shareExportStatus.textContent = `极轻活图已导出（${formatBytes(blob.size)} · .${ext}）！发出去是图，拖回矢音秒变 60fps 动画！`;
     } catch (err) {
       shareExportStatus.textContent = "活图导出失败：" + err.message;
     }
